@@ -1,0 +1,62 @@
+services:
+  # 我们的数据仓库
+  postgres:
+    image: postgres:15
+    container_name: stock_postgres
+    environment:
+      POSTGRES_USER: de_user
+      POSTGRES_PASSWORD: de_password
+      POSTGRES_DB: stock_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+
+  # 网页版 UI，用来直接看数据库里的表（比装 DataGrip 快）
+  adminer:
+    image: adminer
+    container_name: stock_adminer
+    ports:
+      - "8081:8080"
+    depends_on:
+      - postgres
+
+  # 3. The Manager: Airflow to run our scripts
+  airflow:
+    build: .
+    container_name: stock_airflow
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      # Airflow uses this DB to store its own metadata
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://de_user:de_password@postgres/stock_db
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      # THIS IS KEY: It installs your libraries automatically inside Docker
+      #- _PIP_ADDITIONAL_DEPENDENCIES=yfinance pandas sqlalchemy psycopg2-binary
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./scripts:/opt/airflow/scripts
+      - ./logs:/opt/airflow/logs
+      - ./transform:/opt/airflow/transform
+      - ./dbt_profiles:/opt/airflow/dbt_profiles
+    ports:
+      - "8080:8080"
+    command: standalone
+    depends_on:
+      - postgres
+
+  transform:
+    build: .
+    container_name: stock_transform
+    # Bypass the Airflow entrypoint and keep the container alive
+    entrypoint: /bin/bash -c "sleep infinity"
+    working_dir: /app
+    environment:
+      - DBT_PROFILES_DIR=/profiles
+    volumes:
+      - ./transform:/app
+      - ./dbt_profiles:/profiles
+    depends_on:
+      - postgres
+    # --- 添加下面这两行 ---
+    tty: true      # 模拟一个终端
+    stdin_open: true # 保持标准输入打开

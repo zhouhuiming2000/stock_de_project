@@ -1,0 +1,126 @@
+[2026-04-10T15:35:28.002+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: stock_data_ingestion_v1.fetch_apple_and_tesla manual__2026-04-10T15:35:27.028120+00:00 [queued]>
+[2026-04-10T15:35:28.010+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: stock_data_ingestion_v1.fetch_apple_and_tesla manual__2026-04-10T15:35:27.028120+00:00 [queued]>
+[2026-04-10T15:35:28.010+0000] {taskinstance.py:1359} INFO - Starting attempt 1 of 2
+[2026-04-10T15:35:28.022+0000] {taskinstance.py:1380} INFO - Executing <Task(BashOperator): fetch_apple_and_tesla> on 2026-04-10 15:35:27.028120+00:00
+[2026-04-10T15:35:28.027+0000] {standard_task_runner.py:57} INFO - Started process 324 to run task
+[2026-04-10T15:35:28.032+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'stock_data_ingestion_v1', 'fetch_apple_and_tesla', 'manual__2026-04-10T15:35:27.028120+00:00', '--job-id', '23', '--raw', '--subdir', 'DAGS_FOLDER/stock_dag.py', '--cfg-path', '/tmp/tmpx_1lf92n']
+[2026-04-10T15:35:28.038+0000] {standard_task_runner.py:85} INFO - Job 23: Subtask fetch_apple_and_tesla
+[2026-04-10T15:35:28.118+0000] {task_command.py:415} INFO - Running <TaskInstance: stock_data_ingestion_v1.fetch_apple_and_tesla manual__2026-04-10T15:35:27.028120+00:00 [running]> on host e80e2c007cd5
+[2026-04-10T15:35:28.238+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='vanris' AIRFLOW_CTX_DAG_ID='stock_data_ingestion_v1' AIRFLOW_CTX_TASK_ID='fetch_apple_and_tesla' AIRFLOW_CTX_EXECUTION_DATE='2026-04-10T15:35:27.028120+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-10T15:35:27.028120+00:00'
+[2026-04-10T15:35:28.240+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-04-10T15:35:28.241+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'python /opt/airflow/scripts/extract_data.py docker']
+[2026-04-10T15:35:28.252+0000] {subprocess.py:86} INFO - Output:
+[2026-04-10T15:35:29.839+0000] {subprocess.py:93} INFO - [*********************100%***********************]  1 of 1 completed
+[2026-04-10T15:35:29.875+0000] {subprocess.py:93} INFO - === 开始处理股票: TSLA ===
+[2026-04-10T15:35:29.876+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-04-10T15:35:29.876+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 3371, in _wrap_pool_connect
+[2026-04-10T15:35:29.879+0000] {subprocess.py:93} INFO -     return fn()
+[2026-04-10T15:35:29.880+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 327, in connect
+[2026-04-10T15:35:29.881+0000] {subprocess.py:93} INFO -     return _ConnectionFairy._checkout(self)
+[2026-04-10T15:35:29.883+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 894, in _checkout
+[2026-04-10T15:35:29.884+0000] {subprocess.py:93} INFO -     fairy = _ConnectionRecord.checkout(pool)
+[2026-04-10T15:35:29.885+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 493, in checkout
+[2026-04-10T15:35:29.885+0000] {subprocess.py:93} INFO -     rec = pool._do_get()
+[2026-04-10T15:35:29.886+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/impl.py", line 145, in _do_get
+[2026-04-10T15:35:29.887+0000] {subprocess.py:93} INFO -     with util.safe_reraise():
+[2026-04-10T15:35:29.887+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/util/langhelpers.py", line 70, in __exit__
+[2026-04-10T15:35:29.888+0000] {subprocess.py:93} INFO -     compat.raise_(
+[2026-04-10T15:35:29.888+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+[2026-04-10T15:35:29.889+0000] {subprocess.py:93} INFO -     raise exception
+[2026-04-10T15:35:29.889+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/impl.py", line 143, in _do_get
+[2026-04-10T15:35:29.890+0000] {subprocess.py:93} INFO -     return self._create_connection()
+[2026-04-10T15:35:29.890+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 273, in _create_connection
+[2026-04-10T15:35:29.891+0000] {subprocess.py:93} INFO -     return _ConnectionRecord(self)
+[2026-04-10T15:35:29.891+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 388, in __init__
+[2026-04-10T15:35:29.892+0000] {subprocess.py:93} INFO -     self.__connect()
+[2026-04-10T15:35:29.892+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 690, in __connect
+[2026-04-10T15:35:29.893+0000] {subprocess.py:93} INFO -     with util.safe_reraise():
+[2026-04-10T15:35:29.893+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/util/langhelpers.py", line 70, in __exit__
+[2026-04-10T15:35:29.894+0000] {subprocess.py:93} INFO -     compat.raise_(
+[2026-04-10T15:35:29.894+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+[2026-04-10T15:35:29.895+0000] {subprocess.py:93} INFO -     raise exception
+[2026-04-10T15:35:29.895+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 686, in __connect
+[2026-04-10T15:35:29.896+0000] {subprocess.py:93} INFO -     self.dbapi_connection = connection = pool._invoke_creator(self)
+[2026-04-10T15:35:29.896+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/create.py", line 574, in connect
+[2026-04-10T15:35:29.897+0000] {subprocess.py:93} INFO -     return dialect.connect(*cargs, **cparams)
+[2026-04-10T15:35:29.897+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 598, in connect
+[2026-04-10T15:35:29.898+0000] {subprocess.py:93} INFO -     return self.dbapi.connect(*cargs, **cparams)
+[2026-04-10T15:35:29.898+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/psycopg2/__init__.py", line 122, in connect
+[2026-04-10T15:35:29.899+0000] {subprocess.py:93} INFO -     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+[2026-04-10T15:35:29.899+0000] {subprocess.py:93} INFO - psycopg2.OperationalError: could not translate host name "db_host" to address: Name or service not known
+[2026-04-10T15:35:29.900+0000] {subprocess.py:93} INFO - 
+[2026-04-10T15:35:29.900+0000] {subprocess.py:93} INFO - 
+[2026-04-10T15:35:29.901+0000] {subprocess.py:93} INFO - The above exception was the direct cause of the following exception:
+[2026-04-10T15:35:29.902+0000] {subprocess.py:93} INFO - 
+[2026-04-10T15:35:29.902+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-04-10T15:35:29.903+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/extract_data.py", line 65, in <module>
+[2026-04-10T15:35:29.903+0000] {subprocess.py:93} INFO -     fetch_and_save_stock(t)
+[2026-04-10T15:35:29.903+0000] {subprocess.py:93} INFO -   File "/opt/airflow/scripts/extract_data.py", line 44, in fetch_and_save_stock
+[2026-04-10T15:35:29.904+0000] {subprocess.py:93} INFO -     inspector = inspect(engine)
+[2026-04-10T15:35:29.905+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/inspection.py", line 64, in inspect
+[2026-04-10T15:35:29.905+0000] {subprocess.py:93} INFO -     ret = reg(subject)
+[2026-04-10T15:35:29.906+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/reflection.py", line 182, in _engine_insp
+[2026-04-10T15:35:29.906+0000] {subprocess.py:93} INFO -     return Inspector._construct(Inspector._init_engine, bind)
+[2026-04-10T15:35:29.907+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/reflection.py", line 117, in _construct
+[2026-04-10T15:35:29.907+0000] {subprocess.py:93} INFO -     init(self, bind)
+[2026-04-10T15:35:29.908+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/reflection.py", line 128, in _init_engine
+[2026-04-10T15:35:29.908+0000] {subprocess.py:93} INFO -     engine.connect().close()
+[2026-04-10T15:35:29.909+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 3325, in connect
+[2026-04-10T15:35:29.910+0000] {subprocess.py:93} INFO -     return self._connection_cls(self, close_with_result=close_with_result)
+[2026-04-10T15:35:29.910+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 96, in __init__
+[2026-04-10T15:35:29.910+0000] {subprocess.py:93} INFO -     else engine.raw_connection()
+[2026-04-10T15:35:29.911+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 3404, in raw_connection
+[2026-04-10T15:35:29.911+0000] {subprocess.py:93} INFO -     return self._wrap_pool_connect(self.pool.connect, _connection)
+[2026-04-10T15:35:29.912+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 3374, in _wrap_pool_connect
+[2026-04-10T15:35:29.912+0000] {subprocess.py:93} INFO -     Connection._handle_dbapi_exception_noconnection(
+[2026-04-10T15:35:29.912+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2208, in _handle_dbapi_exception_noconnection
+[2026-04-10T15:35:29.913+0000] {subprocess.py:93} INFO -     util.raise_(
+[2026-04-10T15:35:29.913+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+[2026-04-10T15:35:29.914+0000] {subprocess.py:93} INFO -     raise exception
+[2026-04-10T15:35:29.914+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 3371, in _wrap_pool_connect
+[2026-04-10T15:35:29.915+0000] {subprocess.py:93} INFO -     return fn()
+[2026-04-10T15:35:29.915+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 327, in connect
+[2026-04-10T15:35:29.916+0000] {subprocess.py:93} INFO -     return _ConnectionFairy._checkout(self)
+[2026-04-10T15:35:29.916+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 894, in _checkout
+[2026-04-10T15:35:29.917+0000] {subprocess.py:93} INFO -     fairy = _ConnectionRecord.checkout(pool)
+[2026-04-10T15:35:29.917+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 493, in checkout
+[2026-04-10T15:35:29.918+0000] {subprocess.py:93} INFO -     rec = pool._do_get()
+[2026-04-10T15:35:29.918+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/impl.py", line 145, in _do_get
+[2026-04-10T15:35:29.918+0000] {subprocess.py:93} INFO -     with util.safe_reraise():
+[2026-04-10T15:35:29.919+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/util/langhelpers.py", line 70, in __exit__
+[2026-04-10T15:35:29.919+0000] {subprocess.py:93} INFO -     compat.raise_(
+[2026-04-10T15:35:29.919+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+[2026-04-10T15:35:29.920+0000] {subprocess.py:93} INFO -     raise exception
+[2026-04-10T15:35:29.920+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/impl.py", line 143, in _do_get
+[2026-04-10T15:35:29.921+0000] {subprocess.py:93} INFO -     return self._create_connection()
+[2026-04-10T15:35:29.921+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 273, in _create_connection
+[2026-04-10T15:35:29.922+0000] {subprocess.py:93} INFO -     return _ConnectionRecord(self)
+[2026-04-10T15:35:29.922+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 388, in __init__
+[2026-04-10T15:35:29.923+0000] {subprocess.py:93} INFO -     self.__connect()
+[2026-04-10T15:35:29.925+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 690, in __connect
+[2026-04-10T15:35:29.926+0000] {subprocess.py:93} INFO -     with util.safe_reraise():
+[2026-04-10T15:35:29.926+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/util/langhelpers.py", line 70, in __exit__
+[2026-04-10T15:35:29.927+0000] {subprocess.py:93} INFO -     compat.raise_(
+[2026-04-10T15:35:29.928+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+[2026-04-10T15:35:29.928+0000] {subprocess.py:93} INFO -     raise exception
+[2026-04-10T15:35:29.929+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/pool/base.py", line 686, in __connect
+[2026-04-10T15:35:29.929+0000] {subprocess.py:93} INFO -     self.dbapi_connection = connection = pool._invoke_creator(self)
+[2026-04-10T15:35:29.930+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/create.py", line 574, in connect
+[2026-04-10T15:35:29.930+0000] {subprocess.py:93} INFO -     return dialect.connect(*cargs, **cparams)
+[2026-04-10T15:35:29.931+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 598, in connect
+[2026-04-10T15:35:29.931+0000] {subprocess.py:93} INFO -     return self.dbapi.connect(*cargs, **cparams)
+[2026-04-10T15:35:29.932+0000] {subprocess.py:93} INFO -   File "/home/airflow/.local/lib/python3.10/site-packages/psycopg2/__init__.py", line 122, in connect
+[2026-04-10T15:35:29.932+0000] {subprocess.py:93} INFO -     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+[2026-04-10T15:35:29.933+0000] {subprocess.py:93} INFO - sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) could not translate host name "db_host" to address: Name or service not known
+[2026-04-10T15:35:29.933+0000] {subprocess.py:93} INFO - 
+[2026-04-10T15:35:29.934+0000] {subprocess.py:93} INFO - (Background on this error at: https://sqlalche.me/e/14/e3q8)
+[2026-04-10T15:35:30.071+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-04-10T15:35:30.094+0000] {taskinstance.py:1935} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/bash.py", line 210, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-04-10T15:35:30.098+0000] {taskinstance.py:1398} INFO - Marking task as UP_FOR_RETRY. dag_id=stock_data_ingestion_v1, task_id=fetch_apple_and_tesla, execution_date=20260410T153527, start_date=20260410T153528, end_date=20260410T153530
+[2026-04-10T15:35:30.118+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 23 for task fetch_apple_and_tesla (Bash command failed. The command returned a non-zero exit code 1.; 324)
+[2026-04-10T15:35:30.144+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-04-10T15:35:30.175+0000] {taskinstance.py:2776} INFO - 0 downstream tasks scheduled from follow-on schedule check

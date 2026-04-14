@@ -1,0 +1,13 @@
+
+transform:
+  outputs:
+    dev:
+      dbname: stock_db
+      host: postgres
+      pass: de_password
+      port: 5432
+      schema: public
+      threads: 1
+      type: postgres
+      user: de_user
+  target: dev

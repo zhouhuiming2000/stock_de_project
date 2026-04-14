@@ -1,0 +1,24 @@
+[2026-04-10T18:07:21.279+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: stock_data_ingestion_v1.fetch_apple_and_tesla scheduled__2026-04-09T18:07:19.811293+00:00 [queued]>
+[2026-04-10T18:07:21.287+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: stock_data_ingestion_v1.fetch_apple_and_tesla scheduled__2026-04-09T18:07:19.811293+00:00 [queued]>
+[2026-04-10T18:07:21.288+0000] {taskinstance.py:1359} INFO - Starting attempt 1 of 2
+[2026-04-10T18:07:21.299+0000] {taskinstance.py:1380} INFO - Executing <Task(BashOperator): fetch_apple_and_tesla> on 2026-04-09 18:07:19.811293+00:00
+[2026-04-10T18:07:21.303+0000] {standard_task_runner.py:57} INFO - Started process 1810 to run task
+[2026-04-10T18:07:21.306+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'stock_data_ingestion_v1', 'fetch_apple_and_tesla', 'scheduled__2026-04-09T18:07:19.811293+00:00', '--job-id', '28', '--raw', '--subdir', 'DAGS_FOLDER/stock_dag.py', '--cfg-path', '/tmp/tmpl1p_rj0z']
+[2026-04-10T18:07:21.309+0000] {standard_task_runner.py:85} INFO - Job 28: Subtask fetch_apple_and_tesla
+[2026-04-10T18:07:21.381+0000] {task_command.py:415} INFO - Running <TaskInstance: stock_data_ingestion_v1.fetch_apple_and_tesla scheduled__2026-04-09T18:07:19.811293+00:00 [running]> on host 130d96af53b3
+[2026-04-10T18:07:21.512+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='vanris' AIRFLOW_CTX_DAG_ID='stock_data_ingestion_v1' AIRFLOW_CTX_TASK_ID='fetch_apple_and_tesla' AIRFLOW_CTX_EXECUTION_DATE='2026-04-09T18:07:19.811293+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-04-09T18:07:19.811293+00:00'
+[2026-04-10T18:07:21.514+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-04-10T18:07:21.514+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'python /opt/airflow/scripts/extract_data.py docker']
+[2026-04-10T18:07:21.522+0000] {subprocess.py:86} INFO - Output:
+[2026-04-10T18:07:23.157+0000] {subprocess.py:93} INFO - [*********************100%***********************]  1 of 1 completed
+[2026-04-10T18:07:23.409+0000] {subprocess.py:93} INFO - [*********************100%***********************]  1 of 1 completed
+[2026-04-10T18:07:23.452+0000] {subprocess.py:93} INFO - === 开始处理股票: TSLA ===
+[2026-04-10T18:07:23.452+0000] {subprocess.py:93} INFO - 表 raw_stock_prices 已存在，准备清理旧数据...
+[2026-04-10T18:07:23.453+0000] {subprocess.py:93} INFO - 成功！已存入 30 条 TSLA 的记录。
+[2026-04-10T18:07:23.453+0000] {subprocess.py:93} INFO - === 开始处理股票: AAPL ===
+[2026-04-10T18:07:23.453+0000] {subprocess.py:93} INFO - 表 raw_stock_prices 已存在，准备清理旧数据...
+[2026-04-10T18:07:23.453+0000] {subprocess.py:93} INFO - 成功！已存入 30 条 AAPL 的记录。
+[2026-04-10T18:07:23.561+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-04-10T18:07:23.620+0000] {taskinstance.py:1398} INFO - Marking task as SUCCESS. dag_id=stock_data_ingestion_v1, task_id=fetch_apple_and_tesla, execution_date=20260409T180719, start_date=20260410T180721, end_date=20260410T180723
+[2026-04-10T18:07:23.664+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 0
+[2026-04-10T18:07:23.713+0000] {taskinstance.py:2776} INFO - 0 downstream tasks scheduled from follow-on schedule check

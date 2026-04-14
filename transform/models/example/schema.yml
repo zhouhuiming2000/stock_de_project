@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_stock_prices
+    description: "Cleaned and type-cast stock data from our ingestion script."
+    columns:
+      - name: stock_ticker
+        description: "The stock symbol (e.g., AAPL, TSLA)"
+        tests:
+          - not_null  # Ensures no rows have a missing ticker
+
+      - name: trading_date
+        description: "The date of the trade"
+        tests:
+          - not_null
+
+      - name: close_price
+        description: "The price at market close"
+        tests:
+          - not_null
+          # You can even add custom tests like:
+          # - accepted_values:
+          #     values: [0]
+          #     quote: false
+          #     # (Wait, you'd actually want to test if it's > 0)

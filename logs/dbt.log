@@ -1,0 +1,114 @@
+[0m11:47:49.843549 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ea36290>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ea36190>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10eabd810>]}
+
+
+============================== 11:47:49.850064 | 28e3009d-6a76-4352-9a9c-f12180c9c843 ==============================
+[0m11:47:49.850064 [info ] [MainThread]: Running with dbt=1.11.7
+[0m11:47:49.850761 [debug] [MainThread]: running dbt with arguments {'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'no_print': 'None', 'warn_error': 'None', 'static_parser': 'True', 'printer_width': '80', 'send_anonymous_usage_stats': 'True', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'empty': 'None', 'invocation_command': 'dbt init transform', 'profiles_dir': '/Users/vanris/.dbt', 'log_format': 'default', 'log_path': 'logs', 'cache_selected_only': 'False', 'partial_parse': 'True', 'fail_fast': 'False', 'version_check': 'True', 'quiet': 'False', 'use_colors': 'True', 'target_path': 'None', 'debug': 'False', 'introspect': 'True', 'use_experimental_parser': 'False', 'write_json': 'True'}
+[0m11:47:49.875757 [info ] [MainThread]: A project called transform already exists here.
+[0m11:47:49.909965 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.15702532, "process_in_blocks": "0", "process_kernel_time": 0.416088, "process_mem_max_rss": "100413440", "process_out_blocks": "0", "process_user_time": 1.542428}
+[0m11:47:49.910655 [debug] [MainThread]: Command `dbt init` succeeded at 11:47:49.910515 after 0.16 seconds
+[0m11:47:49.911138 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a0024d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10e7e0110>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10e7e0310>]}
+[0m11:47:49.911616 [debug] [MainThread]: Flushing usage events
+[0m11:47:50.092774 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m11:48:21.600168 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x111088c50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x11107d6d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1111025d0>]}
+
+
+============================== 11:48:21.606899 | 3f7b4b97-4b71-498f-9260-0b78fa7ca605 ==============================
+[0m11:48:21.606899 [info ] [MainThread]: Running with dbt=1.11.7
+[0m11:48:21.607706 [debug] [MainThread]: running dbt with arguments {'log_path': 'logs', 'static_parser': 'True', 'empty': 'None', 'use_experimental_parser': 'False', 'log_format': 'default', 'use_colors': 'True', 'partial_parse': 'True', 'log_cache_events': 'False', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'write_json': 'True', 'send_anonymous_usage_stats': 'True', 'profiles_dir': '/Users/vanris/.dbt', 'target_path': 'None', 'indirect_selection': 'eager', 'invocation_command': 'dbt init transform', 'cache_selected_only': 'False', 'fail_fast': 'False', 'printer_width': '80', 'version_check': 'True', 'debug': 'False', 'no_print': 'None', 'warn_error': 'None', 'introspect': 'True'}
+[0m11:48:21.632026 [debug] [MainThread]: Starter project path: /Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/dbt/include/starter_project
+[0m11:48:21.641712 [info ] [MainThread]: 
+Your new dbt project "transform" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m11:48:21.642285 [info ] [MainThread]: Setting up your profile.
+[0m11:52:47.755521 [error] [MainThread]: Encountered an error:
+
+[0m11:52:47.763729 [error] [MainThread]: Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/dbt/cli/requires.py", line 182, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/dbt/cli/requires.py", line 128, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/dbt/cli/main.py", line 483, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/dbt/task/init.py", line 346, in run
+    self.setup_profile(profile_name)
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/dbt/task/init.py", line 262, in setup_profile
+    self.create_profile_from_target(adapter, profile_name=profile_name)
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/dbt/task/init.py", line 179, in create_profile_from_target
+    self.create_profile_from_profile_template(profile_template, profile_name)
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/dbt/task/init.py", line 163, in create_profile_from_profile_template
+    target = self.generate_target_from_input(prompts, initial_target)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/dbt/task/init.py", line 129, in generate_target_from_input
+    target[key] = click.prompt(
+                  ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/click/termui.py", line 171, in prompt
+    value = prompt_func(prompt)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/click/termui.py", line 154, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m11:52:47.769415 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": false, "command_wall_clock_time": 266.24292, "process_in_blocks": "0", "process_kernel_time": 0.369659, "process_mem_max_rss": "103194624", "process_out_blocks": "0", "process_user_time": 1.615086}
+[0m11:52:47.770677 [debug] [MainThread]: Command `dbt init` failed at 11:52:47.770387 after 266.24 seconds
+[0m11:52:47.771939 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c4d2210>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x11107dc90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x11107d310>]}
+[0m11:52:47.773037 [debug] [MainThread]: Flushing usage events
+[0m11:52:47.954747 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m11:53:58.306919 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c234690>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c2b1110>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c2b1750>]}
+
+
+============================== 11:53:58.312477 | d79c808a-a322-400c-a96b-04113e903dc5 ==============================
+[0m11:53:58.312477 [info ] [MainThread]: Running with dbt=1.11.7
+[0m11:53:58.313148 [debug] [MainThread]: running dbt with arguments {'log_format': 'default', 'indirect_selection': 'eager', 'debug': 'False', 'version_check': 'True', 'use_experimental_parser': 'False', 'introspect': 'True', 'log_cache_events': 'False', 'profiles_dir': '/Users/vanris/.dbt', 'partial_parse': 'True', 'invocation_command': 'dbt init transform', 'target_path': 'None', 'empty': 'None', 'send_anonymous_usage_stats': 'True', 'printer_width': '80', 'log_path': 'logs', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'warn_error': 'None', 'quiet': 'False', 'use_colors': 'True', 'write_json': 'True'}
+[0m11:53:58.333010 [info ] [MainThread]: A project called transform already exists here.
+[0m11:53:58.335320 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.106763475, "process_in_blocks": "0", "process_kernel_time": 0.317238, "process_mem_max_rss": "100515840", "process_out_blocks": "0", "process_user_time": 1.531437}
+[0m11:53:58.335897 [debug] [MainThread]: Command `dbt init` succeeded at 11:53:58.335761 after 0.11 seconds
+[0m11:53:58.336371 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1077f64d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078c2e50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1078c2ed0>]}
+[0m11:53:58.336839 [debug] [MainThread]: Flushing usage events
+[0m11:53:58.601017 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m11:55:07.393526 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b83fe50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b8053d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b84a190>]}
+
+
+============================== 11:55:07.400531 | 9c1dd375-b82d-43dd-a394-e87754f73c03 ==============================
+[0m11:55:07.400531 [info ] [MainThread]: Running with dbt=1.11.7
+[0m11:55:07.401389 [debug] [MainThread]: running dbt with arguments {'log_cache_events': 'False', 'target_path': 'None', 'no_print': 'None', 'profiles_dir': '/Users/vanris/.dbt', 'indirect_selection': 'eager', 'printer_width': '80', 'introspect': 'True', 'empty': 'None', 'use_experimental_parser': 'False', 'write_json': 'True', 'quiet': 'False', 'static_parser': 'True', 'fail_fast': 'False', 'log_format': 'default', 'send_anonymous_usage_stats': 'True', 'debug': 'False', 'log_path': 'logs', 'invocation_command': 'dbt init transform', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'use_colors': 'True', 'version_check': 'True', 'warn_error': 'None'}
+[0m11:55:07.425346 [debug] [MainThread]: Starter project path: /Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/dbt/include/starter_project
+[0m11:55:07.435283 [info ] [MainThread]: 
+Your new dbt project "transform" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m11:55:07.435835 [info ] [MainThread]: Setting up your profile.
+[0m11:55:54.105473 [info ] [MainThread]: Profile transform written to /Users/vanris/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m11:55:54.110174 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 46.796803, "process_in_blocks": "0", "process_kernel_time": 0.352204, "process_mem_max_rss": "103849984", "process_out_blocks": "0", "process_user_time": 1.600575}
+[0m11:55:54.110902 [debug] [MainThread]: Command `dbt init` succeeded at 11:55:54.110641 after 46.80 seconds
+[0m11:55:54.111316 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b84a0d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b6f2710>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106d66590>]}
+[0m11:55:54.111761 [debug] [MainThread]: Flushing usage events
+[0m11:55:54.303216 [debug] [MainThread]: An error was encountered while trying to flush usage events

@@ -1,0 +1,26 @@
+[2026-04-13T17:13:58.449+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: stock_data_ingestion_v1.run_dbt_transformations manual__2026-04-13T17:13:52.510793+00:00 [queued]>
+[2026-04-13T17:13:58.460+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: stock_data_ingestion_v1.run_dbt_transformations manual__2026-04-13T17:13:52.510793+00:00 [queued]>
+[2026-04-13T17:13:58.461+0000] {taskinstance.py:1359} INFO - Starting attempt 1 of 2
+[2026-04-13T17:13:58.477+0000] {taskinstance.py:1380} INFO - Executing <Task(BashOperator): run_dbt_transformations> on 2026-04-13 17:13:52.510793+00:00
+[2026-04-13T17:13:58.481+0000] {standard_task_runner.py:57} INFO - Started process 269 to run task
+[2026-04-13T17:13:58.485+0000] {standard_task_runner.py:84} INFO - Running: ['airflow', 'tasks', 'run', 'stock_data_ingestion_v1', 'run_dbt_transformations', 'manual__2026-04-13T17:13:52.510793+00:00', '--job-id', '47', '--raw', '--subdir', 'DAGS_FOLDER/stock_dag.py', '--cfg-path', '/tmp/tmpe0a77une']
+[2026-04-13T17:13:58.489+0000] {standard_task_runner.py:85} INFO - Job 47: Subtask run_dbt_transformations
+[2026-04-13T17:13:58.565+0000] {task_command.py:415} INFO - Running <TaskInstance: stock_data_ingestion_v1.run_dbt_transformations manual__2026-04-13T17:13:52.510793+00:00 [running]> on host a3bbe36f2eeb
+[2026-04-13T17:13:58.696+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='vanris' AIRFLOW_CTX_DAG_ID='stock_data_ingestion_v1' AIRFLOW_CTX_TASK_ID='run_dbt_transformations' AIRFLOW_CTX_EXECUTION_DATE='2026-04-13T17:13:52.510793+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-13T17:13:52.510793+00:00'
+[2026-04-13T17:13:58.698+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-04-13T17:13:58.699+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'cd /opt/airflow/transform && dbt run --profiles-dir /opt/airflow/transform']
+[2026-04-13T17:13:58.708+0000] {subprocess.py:86} INFO - Output:
+[2026-04-13T17:14:01.013+0000] {subprocess.py:93} INFO - [0m17:14:01  Running with dbt=1.11.8
+[2026-04-13T17:14:01.018+0000] {subprocess.py:93} INFO - [0m17:14:01  Encountered an error:
+[2026-04-13T17:14:01.018+0000] {subprocess.py:93} INFO - Runtime Error
+[2026-04-13T17:14:01.018+0000] {subprocess.py:93} INFO -   Could not find profile named 'transform'
+[2026-04-13T17:14:01.440+0000] {subprocess.py:97} INFO - Command exited with return code 2
+[2026-04-13T17:14:01.465+0000] {taskinstance.py:1935} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.10/site-packages/airflow/operators/bash.py", line 210, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 2.
+[2026-04-13T17:14:01.469+0000] {taskinstance.py:1398} INFO - Marking task as UP_FOR_RETRY. dag_id=stock_data_ingestion_v1, task_id=run_dbt_transformations, execution_date=20260413T171352, start_date=20260413T171358, end_date=20260413T171401
+[2026-04-13T17:14:01.494+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 47 for task run_dbt_transformations (Bash command failed. The command returned a non-zero exit code 2.; 269)
+[2026-04-13T17:14:01.537+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-04-13T17:14:01.571+0000] {taskinstance.py:2776} INFO - 0 downstream tasks scheduled from follow-on schedule check
